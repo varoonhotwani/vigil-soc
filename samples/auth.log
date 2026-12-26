@@ -1,0 +1,264 @@
+2026-12-21T06:00:26+00:00 BASTION-01 sshd[6119]: Accepted password for omar.f from 10.20.4.20 port 51552 ssh2
+2026-12-21T06:59:46+00:00 BASTION-01 sshd[13939]: Accepted password for omar.f from 10.20.4.20 port 49246 ssh2
+2026-12-21T10:49:39+00:00 DB-01 sshd[22134]: Accepted password for omar.f from 10.20.4.20 port 55333 ssh2
+2026-12-21T10:57:18+00:00 BASTION-01 sshd[5305]: Accepted password for omar.f from 10.20.4.20 port 44200 ssh2
+2026-12-21T11:40:01+00:00 BASTION-01 sshd[4505]: Accepted password for omar.f from 10.20.4.20 port 58510 ssh2
+2026-12-22T05:47:17+00:00 DB-01 sshd[28712]: Accepted password for omar.f from 10.20.4.20 port 56863 ssh2
+2026-12-22T07:49:17+00:00 BASTION-01 sshd[26097]: Accepted password for omar.f from 10.20.4.20 port 51789 ssh2
+2026-12-22T08:22:08+00:00 BASTION-01 sshd[23645]: Accepted password for omar.f from 10.20.4.20 port 60289 ssh2
+2026-12-22T10:25:36+00:00 DB-01 sshd[3543]: Accepted password for omar.f from 10.20.4.20 port 55834 ssh2
+2026-12-22T11:26:07+00:00 BASTION-01 sshd[6233]: Accepted password for omar.f from 10.20.4.20 port 52936 ssh2
+2026-12-22T14:05:00+00:00 BASTION-01 sshd[14700]: Failed password for root from 198.51.100.77 port 55682 ssh2
+2026-12-22T14:05:04+00:00 BASTION-01 sshd[19593]: Failed password for root from 198.51.100.77 port 56038 ssh2
+2026-12-22T14:05:11+00:00 BASTION-01 sshd[9033]: Failed password for invalid user test from 198.51.100.77 port 39651 ssh2
+2026-12-22T14:05:14+00:00 BASTION-01 sshd[29714]: Failed password for root from 198.51.100.77 port 42139 ssh2
+2026-12-22T14:05:18+00:00 BASTION-01 sshd[4682]: Failed password for root from 198.51.100.77 port 36891 ssh2
+2026-12-22T14:05:25+00:00 BASTION-01 sshd[13306]: Failed password for root from 198.51.100.77 port 39173 ssh2
+2026-12-22T14:05:34+00:00 BASTION-01 sshd[3969]: Failed password for root from 198.51.100.77 port 56859 ssh2
+2026-12-22T14:05:42+00:00 BASTION-01 sshd[23124]: Failed password for invalid user admin from 198.51.100.77 port 41439 ssh2
+2026-12-22T14:05:44+00:00 BASTION-01 sshd[9452]: Failed password for invalid user oracle from 198.51.100.77 port 40258 ssh2
+2026-12-22T14:05:53+00:00 BASTION-01 sshd[24789]: Failed password for root from 198.51.100.77 port 33736 ssh2
+2026-12-22T14:05:57+00:00 BASTION-01 sshd[29290]: Failed password for invalid user admin from 198.51.100.77 port 44156 ssh2
+2026-12-22T14:06:02+00:00 BASTION-01 sshd[10166]: Failed password for invalid user test from 198.51.100.77 port 56622 ssh2
+2026-12-22T14:06:11+00:00 BASTION-01 sshd[4143]: Failed password for root from 198.51.100.77 port 59882 ssh2
+2026-12-22T14:06:15+00:00 BASTION-01 sshd[7570]: Failed password for invalid user admin from 198.51.100.77 port 59357 ssh2
+2026-12-22T14:06:25+00:00 BASTION-01 sshd[7361]: Failed password for root from 198.51.100.77 port 36643 ssh2
+2026-12-22T14:06:33+00:00 BASTION-01 sshd[10366]: Failed password for invalid user admin from 198.51.100.77 port 33827 ssh2
+2026-12-22T14:06:40+00:00 BASTION-01 sshd[27046]: Failed password for root from 198.51.100.77 port 33746 ssh2
+2026-12-22T14:06:43+00:00 BASTION-01 sshd[31076]: Failed password for invalid user admin from 198.51.100.77 port 34710 ssh2
+2026-12-22T14:06:51+00:00 BASTION-01 sshd[12785]: Failed password for root from 198.51.100.77 port 57092 ssh2
+2026-12-22T14:06:58+00:00 BASTION-01 sshd[15452]: Failed password for root from 198.51.100.77 port 60701 ssh2
+2026-12-22T14:07:03+00:00 BASTION-01 sshd[31129]: Failed password for invalid user oracle from 198.51.100.77 port 41957 ssh2
+2026-12-22T14:07:07+00:00 BASTION-01 sshd[17847]: Failed password for root from 198.51.100.77 port 57907 ssh2
+2026-12-22T14:07:17+00:00 BASTION-01 sshd[29390]: Failed password for root from 198.51.100.77 port 56633 ssh2
+2026-12-22T14:07:25+00:00 BASTION-01 sshd[29859]: Failed password for root from 198.51.100.77 port 60174 ssh2
+2026-12-22T14:07:35+00:00 BASTION-01 sshd[29396]: Failed password for root from 198.51.100.77 port 50830 ssh2
+2026-12-22T14:07:41+00:00 BASTION-01 sshd[17860]: Failed password for root from 198.51.100.77 port 53767 ssh2
+2026-12-22T14:07:50+00:00 BASTION-01 sshd[9754]: Failed password for invalid user test from 198.51.100.77 port 36060 ssh2
+2026-12-22T14:07:54+00:00 BASTION-01 sshd[7827]: Failed password for invalid user ubuntu from 198.51.100.77 port 34509 ssh2
+2026-12-22T14:08:03+00:00 BASTION-01 sshd[19405]: Failed password for invalid user test from 198.51.100.77 port 47843 ssh2
+2026-12-22T14:08:11+00:00 BASTION-01 sshd[23376]: Failed password for invalid user admin from 198.51.100.77 port 53084 ssh2
+2026-12-22T14:08:20+00:00 BASTION-01 sshd[15183]: Failed password for root from 198.51.100.77 port 44722 ssh2
+2026-12-22T14:08:30+00:00 BASTION-01 sshd[20848]: Failed password for root from 198.51.100.77 port 34450 ssh2
+2026-12-22T14:08:39+00:00 BASTION-01 sshd[16700]: Failed password for root from 198.51.100.77 port 51509 ssh2
+2026-12-22T14:08:45+00:00 BASTION-01 sshd[4419]: Failed password for root from 198.51.100.77 port 53014 ssh2
+2026-12-22T14:08:47+00:00 BASTION-01 sshd[10387]: Failed password for invalid user ubuntu from 198.51.100.77 port 33388 ssh2
+2026-12-22T14:08:55+00:00 BASTION-01 sshd[3411]: Failed password for invalid user oracle from 198.51.100.77 port 34647 ssh2
+2026-12-22T14:09:03+00:00 BASTION-01 sshd[5468]: Failed password for root from 198.51.100.77 port 45602 ssh2
+2026-12-22T14:09:13+00:00 BASTION-01 sshd[18960]: Failed password for root from 198.51.100.77 port 47649 ssh2
+2026-12-22T14:09:19+00:00 BASTION-01 sshd[25275]: Failed password for invalid user test from 198.51.100.77 port 36242 ssh2
+2026-12-22T14:09:29+00:00 BASTION-01 sshd[8171]: Failed password for root from 198.51.100.77 port 39995 ssh2
+2026-12-22T14:09:37+00:00 BASTION-01 sshd[25248]: Failed password for root from 198.51.100.77 port 49305 ssh2
+2026-12-22T14:09:47+00:00 BASTION-01 sshd[2617]: Failed password for invalid user admin from 198.51.100.77 port 41296 ssh2
+2026-12-22T14:09:53+00:00 BASTION-01 sshd[17232]: Failed password for root from 198.51.100.77 port 40414 ssh2
+2026-12-22T14:10:01+00:00 BASTION-01 sshd[12611]: Failed password for root from 198.51.100.77 port 40740 ssh2
+2026-12-22T14:10:08+00:00 BASTION-01 sshd[8793]: Failed password for root from 198.51.100.77 port 48263 ssh2
+2026-12-22T14:10:15+00:00 BASTION-01 sshd[25448]: Failed password for root from 198.51.100.77 port 53410 ssh2
+2026-12-22T14:10:23+00:00 BASTION-01 sshd[24125]: Failed password for invalid user admin from 198.51.100.77 port 46820 ssh2
+2026-12-22T14:10:28+00:00 BASTION-01 sshd[23932]: Failed password for invalid user admin from 198.51.100.77 port 40534 ssh2
+2026-12-22T14:10:32+00:00 BASTION-01 sshd[15094]: Failed password for invalid user admin from 198.51.100.77 port 42521 ssh2
+2026-12-22T14:10:38+00:00 BASTION-01 sshd[18763]: Failed password for invalid user admin from 198.51.100.77 port 44801 ssh2
+2026-12-22T14:10:43+00:00 BASTION-01 sshd[19013]: Failed password for root from 198.51.100.77 port 35610 ssh2
+2026-12-22T14:10:51+00:00 BASTION-01 sshd[28822]: Failed password for invalid user oracle from 198.51.100.77 port 37342 ssh2
+2026-12-22T14:11:00+00:00 BASTION-01 sshd[16936]: Failed password for root from 198.51.100.77 port 46953 ssh2
+2026-12-22T14:11:04+00:00 BASTION-01 sshd[30096]: Failed password for root from 198.51.100.77 port 41479 ssh2
+2026-12-22T14:11:11+00:00 BASTION-01 sshd[12993]: Failed password for invalid user test from 198.51.100.77 port 57362 ssh2
+2026-12-22T14:11:16+00:00 BASTION-01 sshd[11219]: Failed password for root from 198.51.100.77 port 60321 ssh2
+2026-12-22T14:11:20+00:00 BASTION-01 sshd[24923]: Failed password for root from 198.51.100.77 port 37491 ssh2
+2026-12-22T14:11:26+00:00 BASTION-01 sshd[28159]: Failed password for invalid user oracle from 198.51.100.77 port 60213 ssh2
+2026-12-22T14:11:30+00:00 BASTION-01 sshd[7269]: Failed password for invalid user test from 198.51.100.77 port 51140 ssh2
+2026-12-22T14:11:40+00:00 BASTION-01 sshd[3920]: Failed password for invalid user admin from 198.51.100.77 port 47102 ssh2
+2026-12-22T14:11:49+00:00 BASTION-01 sshd[1769]: Failed password for invalid user test from 198.51.100.77 port 57616 ssh2
+2026-12-22T14:11:57+00:00 BASTION-01 sshd[10402]: Failed password for invalid user ubuntu from 198.51.100.77 port 44276 ssh2
+2026-12-22T14:12:04+00:00 BASTION-01 sshd[12882]: Failed password for root from 198.51.100.77 port 35964 ssh2
+2026-12-22T14:12:10+00:00 BASTION-01 sshd[13512]: Failed password for root from 198.51.100.77 port 52308 ssh2
+2026-12-22T14:12:17+00:00 BASTION-01 sshd[1743]: Failed password for root from 198.51.100.77 port 33867 ssh2
+2026-12-22T14:12:20+00:00 BASTION-01 sshd[15889]: Failed password for root from 198.51.100.77 port 50940 ssh2
+2026-12-22T14:12:28+00:00 BASTION-01 sshd[16390]: Failed password for root from 198.51.100.77 port 50840 ssh2
+2026-12-22T14:12:33+00:00 BASTION-01 sshd[29429]: Failed password for root from 198.51.100.77 port 46646 ssh2
+2026-12-22T14:12:39+00:00 BASTION-01 sshd[20757]: Failed password for invalid user admin from 198.51.100.77 port 41569 ssh2
+2026-12-22T14:12:47+00:00 BASTION-01 sshd[11521]: Failed password for root from 198.51.100.77 port 60677 ssh2
+2026-12-22T14:12:51+00:00 BASTION-01 sshd[22975]: Failed password for root from 198.51.100.77 port 51385 ssh2
+2026-12-22T14:12:56+00:00 BASTION-01 sshd[27790]: Failed password for root from 198.51.100.77 port 41747 ssh2
+2026-12-22T14:13:02+00:00 BASTION-01 sshd[26864]: Failed password for root from 198.51.100.77 port 54761 ssh2
+2026-12-22T14:13:04+00:00 BASTION-01 sshd[23583]: Failed password for invalid user admin from 198.51.100.77 port 47278 ssh2
+2026-12-22T14:13:12+00:00 BASTION-01 sshd[20698]: Failed password for root from 198.51.100.77 port 37624 ssh2
+2026-12-22T14:13:18+00:00 BASTION-01 sshd[5090]: Failed password for invalid user oracle from 198.51.100.77 port 60590 ssh2
+2026-12-22T14:13:25+00:00 BASTION-01 sshd[9241]: Failed password for root from 198.51.100.77 port 56008 ssh2
+2026-12-22T14:13:33+00:00 BASTION-01 sshd[1832]: Failed password for invalid user admin from 198.51.100.77 port 45272 ssh2
+2026-12-22T14:13:41+00:00 BASTION-01 sshd[9925]: Failed password for invalid user admin from 198.51.100.77 port 36287 ssh2
+2026-12-22T14:13:44+00:00 BASTION-01 sshd[25384]: Failed password for root from 198.51.100.77 port 56145 ssh2
+2026-12-22T14:13:48+00:00 BASTION-01 sshd[24112]: Failed password for invalid user test from 198.51.100.77 port 34541 ssh2
+2026-12-22T14:13:56+00:00 BASTION-01 sshd[31524]: Failed password for invalid user admin from 198.51.100.77 port 43857 ssh2
+2026-12-22T14:14:01+00:00 BASTION-01 sshd[16809]: Failed password for invalid user oracle from 198.51.100.77 port 44392 ssh2
+2026-12-22T14:14:04+00:00 BASTION-01 sshd[6466]: Failed password for invalid user admin from 198.51.100.77 port 38463 ssh2
+2026-12-22T14:14:11+00:00 BASTION-01 sshd[25510]: Failed password for root from 198.51.100.77 port 49909 ssh2
+2026-12-22T14:14:16+00:00 BASTION-01 sshd[20285]: Failed password for invalid user oracle from 198.51.100.77 port 50224 ssh2
+2026-12-22T14:14:20+00:00 BASTION-01 sshd[1266]: Failed password for root from 198.51.100.77 port 45987 ssh2
+2026-12-22T14:14:26+00:00 BASTION-01 sshd[11461]: Failed password for root from 198.51.100.77 port 40262 ssh2
+2026-12-22T14:14:35+00:00 BASTION-01 sshd[27830]: Failed password for root from 198.51.100.77 port 39763 ssh2
+2026-12-22T14:14:41+00:00 BASTION-01 sshd[25207]: Failed password for invalid user oracle from 198.51.100.77 port 51043 ssh2
+2026-12-22T14:14:47+00:00 BASTION-01 sshd[27392]: Failed password for root from 198.51.100.77 port 56303 ssh2
+2026-12-22T14:14:49+00:00 BASTION-01 sshd[3659]: Failed password for invalid user admin from 198.51.100.77 port 54616 ssh2
+2026-12-22T14:14:57+00:00 BASTION-01 sshd[15332]: Failed password for root from 198.51.100.77 port 41842 ssh2
+2026-12-22T14:15:02+00:00 BASTION-01 sshd[28655]: Failed password for root from 198.51.100.77 port 43682 ssh2
+2026-12-22T14:15:06+00:00 BASTION-01 sshd[11919]: Failed password for root from 198.51.100.77 port 49568 ssh2
+2026-12-22T14:15:13+00:00 BASTION-01 sshd[26737]: Failed password for invalid user oracle from 198.51.100.77 port 54324 ssh2
+2026-12-22T14:15:20+00:00 BASTION-01 sshd[31918]: Failed password for invalid user admin from 198.51.100.77 port 60089 ssh2
+2026-12-22T14:15:25+00:00 BASTION-01 sshd[3048]: Failed password for invalid user ubuntu from 198.51.100.77 port 43280 ssh2
+2026-12-22T14:15:28+00:00 BASTION-01 sshd[8631]: Failed password for root from 198.51.100.77 port 53283 ssh2
+2026-12-22T14:15:36+00:00 BASTION-01 sshd[15154]: Failed password for root from 198.51.100.77 port 39589 ssh2
+2026-12-22T14:15:42+00:00 BASTION-01 sshd[21703]: Failed password for invalid user admin from 198.51.100.77 port 36496 ssh2
+2026-12-22T14:15:50+00:00 BASTION-01 sshd[9145]: Failed password for invalid user admin from 198.51.100.77 port 41123 ssh2
+2026-12-22T14:16:00+00:00 BASTION-01 sshd[14187]: Failed password for root from 198.51.100.77 port 54731 ssh2
+2026-12-22T14:16:05+00:00 BASTION-01 sshd[27563]: Failed password for invalid user test from 198.51.100.77 port 44721 ssh2
+2026-12-22T14:16:08+00:00 BASTION-01 sshd[24394]: Failed password for root from 198.51.100.77 port 48763 ssh2
+2026-12-22T14:16:14+00:00 BASTION-01 sshd[3825]: Failed password for root from 198.51.100.77 port 33231 ssh2
+2026-12-22T14:16:20+00:00 BASTION-01 sshd[11569]: Failed password for invalid user admin from 198.51.100.77 port 33402 ssh2
+2026-12-22T14:16:23+00:00 BASTION-01 sshd[20925]: Failed password for invalid user admin from 198.51.100.77 port 54263 ssh2
+2026-12-22T14:16:31+00:00 BASTION-01 sshd[16080]: Failed password for invalid user oracle from 198.51.100.77 port 58652 ssh2
+2026-12-22T14:16:35+00:00 BASTION-01 sshd[12235]: Failed password for root from 198.51.100.77 port 60734 ssh2
+2026-12-22T14:16:42+00:00 BASTION-01 sshd[16388]: Failed password for root from 198.51.100.77 port 47469 ssh2
+2026-12-22T14:16:47+00:00 BASTION-01 sshd[5115]: Failed password for root from 198.51.100.77 port 48381 ssh2
+2026-12-22T14:16:56+00:00 BASTION-01 sshd[14535]: Failed password for root from 198.51.100.77 port 45034 ssh2
+2026-12-22T14:17:03+00:00 BASTION-01 sshd[20029]: Failed password for invalid user admin from 198.51.100.77 port 51987 ssh2
+2026-12-22T14:17:07+00:00 BASTION-01 sshd[26584]: Failed password for root from 198.51.100.77 port 50410 ssh2
+2026-12-22T14:17:17+00:00 BASTION-01 sshd[30077]: Failed password for root from 198.51.100.77 port 43064 ssh2
+2026-12-22T14:17:22+00:00 BASTION-01 sshd[8261]: Failed password for invalid user admin from 198.51.100.77 port 54888 ssh2
+2026-12-22T14:17:26+00:00 BASTION-01 sshd[28003]: Failed password for root from 198.51.100.77 port 56047 ssh2
+2026-12-22T14:17:35+00:00 BASTION-01 sshd[3858]: Failed password for root from 198.51.100.77 port 35816 ssh2
+2026-12-22T14:17:38+00:00 BASTION-01 sshd[7267]: Failed password for invalid user admin from 198.51.100.77 port 34436 ssh2
+2026-12-22T14:17:47+00:00 BASTION-01 sshd[14849]: Failed password for root from 198.51.100.77 port 48229 ssh2
+2026-12-22T14:17:56+00:00 BASTION-01 sshd[24533]: Failed password for invalid user admin from 198.51.100.77 port 41504 ssh2
+2026-12-22T14:18:03+00:00 BASTION-01 sshd[22088]: Failed password for root from 198.51.100.77 port 48907 ssh2
+2026-12-22T14:18:13+00:00 BASTION-01 sshd[23762]: Failed password for root from 198.51.100.77 port 58317 ssh2
+2026-12-22T14:18:15+00:00 BASTION-01 sshd[22806]: Failed password for invalid user ubuntu from 198.51.100.77 port 38523 ssh2
+2026-12-22T14:18:18+00:00 BASTION-01 sshd[22714]: Failed password for invalid user admin from 198.51.100.77 port 44503 ssh2
+2026-12-22T14:18:21+00:00 BASTION-01 sshd[3384]: Failed password for root from 198.51.100.77 port 46893 ssh2
+2026-12-22T14:18:30+00:00 BASTION-01 sshd[30215]: Failed password for invalid user admin from 198.51.100.77 port 36712 ssh2
+2026-12-22T14:18:32+00:00 BASTION-01 sshd[8989]: Failed password for invalid user test from 198.51.100.77 port 38935 ssh2
+2026-12-22T14:18:36+00:00 BASTION-01 sshd[7930]: Failed password for invalid user admin from 198.51.100.77 port 52281 ssh2
+2026-12-22T14:18:40+00:00 BASTION-01 sshd[1771]: Failed password for root from 198.51.100.77 port 51503 ssh2
+2026-12-22T14:18:44+00:00 BASTION-01 sshd[14456]: Failed password for root from 198.51.100.77 port 47179 ssh2
+2026-12-22T14:18:47+00:00 BASTION-01 sshd[26951]: Failed password for invalid user test from 198.51.100.77 port 36646 ssh2
+2026-12-22T14:18:56+00:00 BASTION-01 sshd[28336]: Failed password for invalid user admin from 198.51.100.77 port 56918 ssh2
+2026-12-22T14:19:03+00:00 BASTION-01 sshd[7980]: Failed password for invalid user admin from 198.51.100.77 port 50337 ssh2
+2026-12-22T14:19:08+00:00 BASTION-01 sshd[19810]: Failed password for root from 198.51.100.77 port 43795 ssh2
+2026-12-22T14:19:14+00:00 BASTION-01 sshd[12473]: Failed password for invalid user test from 198.51.100.77 port 58200 ssh2
+2026-12-22T14:19:20+00:00 BASTION-01 sshd[16220]: Failed password for root from 198.51.100.77 port 57846 ssh2
+2026-12-22T14:19:29+00:00 BASTION-01 sshd[14002]: Failed password for invalid user ubuntu from 198.51.100.77 port 53847 ssh2
+2026-12-22T14:19:33+00:00 BASTION-01 sshd[4118]: Failed password for invalid user admin from 198.51.100.77 port 43313 ssh2
+2026-12-22T14:19:36+00:00 BASTION-01 sshd[18866]: Failed password for invalid user ubuntu from 198.51.100.77 port 51813 ssh2
+2026-12-22T14:19:38+00:00 BASTION-01 sshd[28612]: Failed password for invalid user ubuntu from 198.51.100.77 port 42665 ssh2
+2026-12-22T14:19:43+00:00 BASTION-01 sshd[8607]: Failed password for invalid user admin from 198.51.100.77 port 34490 ssh2
+2026-12-22T14:19:53+00:00 BASTION-01 sshd[7083]: Failed password for invalid user admin from 198.51.100.77 port 41072 ssh2
+2026-12-22T14:19:57+00:00 BASTION-01 sshd[6500]: Failed password for root from 198.51.100.77 port 58265 ssh2
+2026-12-22T14:20:07+00:00 BASTION-01 sshd[8221]: Failed password for root from 198.51.100.77 port 49328 ssh2
+2026-12-22T14:20:14+00:00 BASTION-01 sshd[9267]: Failed password for invalid user ubuntu from 198.51.100.77 port 54108 ssh2
+2026-12-22T14:20:20+00:00 BASTION-01 sshd[17096]: Failed password for invalid user admin from 198.51.100.77 port 34046 ssh2
+2026-12-22T14:20:24+00:00 BASTION-01 sshd[12941]: Failed password for invalid user admin from 198.51.100.77 port 53028 ssh2
+2026-12-22T14:20:30+00:00 BASTION-01 sshd[7569]: Failed password for root from 198.51.100.77 port 49031 ssh2
+2026-12-22T14:20:34+00:00 BASTION-01 sshd[17619]: Failed password for invalid user ubuntu from 198.51.100.77 port 58966 ssh2
+2026-12-22T14:20:42+00:00 BASTION-01 sshd[24816]: Failed password for invalid user ubuntu from 198.51.100.77 port 37123 ssh2
+2026-12-22T14:20:46+00:00 BASTION-01 sshd[14466]: Failed password for invalid user admin from 198.51.100.77 port 51149 ssh2
+2026-12-22T14:20:52+00:00 BASTION-01 sshd[19121]: Failed password for invalid user admin from 198.51.100.77 port 40767 ssh2
+2026-12-22T14:20:57+00:00 BASTION-01 sshd[30922]: Failed password for invalid user test from 198.51.100.77 port 50290 ssh2
+2026-12-22T14:21:01+00:00 BASTION-01 sshd[15834]: Failed password for invalid user admin from 198.51.100.77 port 47247 ssh2
+2026-12-22T14:21:08+00:00 BASTION-01 sshd[19960]: Failed password for root from 198.51.100.77 port 41129 ssh2
+2026-12-22T14:21:14+00:00 BASTION-01 sshd[7375]: Failed password for root from 198.51.100.77 port 59148 ssh2
+2026-12-22T14:21:16+00:00 BASTION-01 sshd[4673]: Failed password for root from 198.51.100.77 port 50448 ssh2
+2026-12-22T14:21:24+00:00 BASTION-01 sshd[1234]: Failed password for root from 198.51.100.77 port 50493 ssh2
+2026-12-22T14:21:27+00:00 BASTION-01 sshd[10024]: Failed password for root from 198.51.100.77 port 35878 ssh2
+2026-12-22T14:21:31+00:00 BASTION-01 sshd[9287]: Failed password for root from 198.51.100.77 port 59374 ssh2
+2026-12-22T14:21:39+00:00 BASTION-01 sshd[5186]: Failed password for root from 198.51.100.77 port 47374 ssh2
+2026-12-22T14:21:41+00:00 BASTION-01 sshd[8068]: Failed password for invalid user oracle from 198.51.100.77 port 39241 ssh2
+2026-12-22T14:21:48+00:00 BASTION-01 sshd[12583]: Failed password for invalid user oracle from 198.51.100.77 port 44938 ssh2
+2026-12-22T14:21:53+00:00 BASTION-01 sshd[31818]: Failed password for invalid user admin from 198.51.100.77 port 40333 ssh2
+2026-12-22T14:21:55+00:00 BASTION-01 sshd[922]: Failed password for invalid user admin from 198.51.100.77 port 42032 ssh2
+2026-12-22T14:22:02+00:00 BASTION-01 sshd[30168]: Failed password for root from 198.51.100.77 port 50860 ssh2
+2026-12-22T14:22:12+00:00 BASTION-01 sshd[13346]: Failed password for invalid user admin from 198.51.100.77 port 54395 ssh2
+2026-12-22T14:22:20+00:00 BASTION-01 sshd[1768]: Failed password for invalid user admin from 198.51.100.77 port 54283 ssh2
+2026-12-22T14:22:26+00:00 BASTION-01 sshd[14876]: Failed password for invalid user admin from 198.51.100.77 port 51382 ssh2
+2026-12-22T14:22:31+00:00 BASTION-01 sshd[29833]: Failed password for invalid user admin from 198.51.100.77 port 52844 ssh2
+2026-12-22T14:22:33+00:00 BASTION-01 sshd[9418]: Failed password for invalid user admin from 198.51.100.77 port 36701 ssh2
+2026-12-22T14:22:36+00:00 BASTION-01 sshd[22311]: Failed password for root from 198.51.100.77 port 49224 ssh2
+2026-12-22T14:22:46+00:00 BASTION-01 sshd[11533]: Failed password for invalid user admin from 198.51.100.77 port 58190 ssh2
+2026-12-22T14:22:51+00:00 BASTION-01 sshd[1449]: Failed password for root from 198.51.100.77 port 46551 ssh2
+2026-12-22T14:22:59+00:00 BASTION-01 sshd[27971]: Failed password for invalid user admin from 198.51.100.77 port 58109 ssh2
+2026-12-22T14:23:03+00:00 BASTION-01 sshd[1986]: Failed password for root from 198.51.100.77 port 57309 ssh2
+2026-12-22T14:23:10+00:00 BASTION-01 sshd[23437]: Failed password for root from 198.51.100.77 port 58771 ssh2
+2026-12-22T14:23:20+00:00 BASTION-01 sshd[18604]: Failed password for invalid user oracle from 198.51.100.77 port 50210 ssh2
+2026-12-22T14:23:24+00:00 BASTION-01 sshd[11397]: Failed password for invalid user admin from 198.51.100.77 port 34502 ssh2
+2026-12-22T14:23:30+00:00 BASTION-01 sshd[15023]: Failed password for root from 198.51.100.77 port 37657 ssh2
+2026-12-22T14:23:32+00:00 BASTION-01 sshd[16979]: Failed password for root from 198.51.100.77 port 44539 ssh2
+2026-12-22T14:23:41+00:00 BASTION-01 sshd[9616]: Failed password for invalid user admin from 198.51.100.77 port 40547 ssh2
+2026-12-22T14:23:47+00:00 BASTION-01 sshd[25800]: Failed password for root from 198.51.100.77 port 57907 ssh2
+2026-12-22T14:23:52+00:00 BASTION-01 sshd[22583]: Failed password for root from 198.51.100.77 port 38885 ssh2
+2026-12-22T14:23:58+00:00 BASTION-01 sshd[23033]: Failed password for root from 198.51.100.77 port 43349 ssh2
+2026-12-22T14:24:02+00:00 BASTION-01 sshd[26876]: Failed password for invalid user ubuntu from 198.51.100.77 port 43539 ssh2
+2026-12-22T14:24:06+00:00 BASTION-01 sshd[31045]: Failed password for root from 198.51.100.77 port 42864 ssh2
+2026-12-22T14:24:14+00:00 BASTION-01 sshd[4043]: Failed password for invalid user oracle from 198.51.100.77 port 44735 ssh2
+2026-12-22T14:24:18+00:00 BASTION-01 sshd[12750]: Failed password for invalid user admin from 198.51.100.77 port 37744 ssh2
+2026-12-22T14:24:20+00:00 BASTION-01 sshd[11392]: Failed password for invalid user test from 198.51.100.77 port 60314 ssh2
+2026-12-22T14:24:26+00:00 BASTION-01 sshd[2111]: Failed password for root from 198.51.100.77 port 58521 ssh2
+2026-12-22T14:24:29+00:00 BASTION-01 sshd[10763]: Failed password for root from 198.51.100.77 port 54970 ssh2
+2026-12-22T14:24:31+00:00 BASTION-01 sshd[30725]: Failed password for root from 198.51.100.77 port 48198 ssh2
+2026-12-22T14:24:38+00:00 BASTION-01 sshd[27348]: Failed password for invalid user ubuntu from 198.51.100.77 port 38181 ssh2
+2026-12-22T14:24:48+00:00 BASTION-01 sshd[2419]: Failed password for invalid user admin from 198.51.100.77 port 40783 ssh2
+2026-12-22T14:24:57+00:00 BASTION-01 sshd[12013]: Failed password for invalid user ubuntu from 198.51.100.77 port 45195 ssh2
+2026-12-22T14:25:02+00:00 BASTION-01 sshd[4000]: Failed password for root from 198.51.100.77 port 51929 ssh2
+2026-12-22T14:25:07+00:00 BASTION-01 sshd[24225]: Failed password for invalid user admin from 198.51.100.77 port 41924 ssh2
+2026-12-22T14:25:13+00:00 BASTION-01 sshd[24356]: Failed password for root from 198.51.100.77 port 46871 ssh2
+2026-12-22T14:25:18+00:00 BASTION-01 sshd[18936]: Failed password for root from 198.51.100.77 port 40018 ssh2
+2026-12-22T14:25:21+00:00 BASTION-01 sshd[14662]: Failed password for invalid user ubuntu from 198.51.100.77 port 56341 ssh2
+2026-12-22T14:25:28+00:00 BASTION-01 sshd[29266]: Failed password for invalid user oracle from 198.51.100.77 port 44639 ssh2
+2026-12-22T14:25:34+00:00 BASTION-01 sshd[1851]: Failed password for invalid user admin from 198.51.100.77 port 47544 ssh2
+2026-12-22T14:25:39+00:00 BASTION-01 sshd[5114]: Failed password for invalid user admin from 198.51.100.77 port 50317 ssh2
+2026-12-22T14:25:45+00:00 BASTION-01 sshd[4643]: Failed password for root from 198.51.100.77 port 49619 ssh2
+2026-12-22T14:25:48+00:00 BASTION-01 sshd[13316]: Failed password for invalid user test from 198.51.100.77 port 50700 ssh2
+2026-12-22T14:25:57+00:00 BASTION-01 sshd[13888]: Failed password for invalid user admin from 198.51.100.77 port 56875 ssh2
+2026-12-22T14:26:02+00:00 BASTION-01 sshd[1097]: Failed password for root from 198.51.100.77 port 39336 ssh2
+2026-12-22T14:26:10+00:00 BASTION-01 sshd[20746]: Failed password for invalid user ubuntu from 198.51.100.77 port 42809 ssh2
+2026-12-22T14:26:14+00:00 BASTION-01 sshd[1504]: Failed password for invalid user admin from 198.51.100.77 port 45072 ssh2
+2026-12-22T14:26:19+00:00 BASTION-01 sshd[6620]: Failed password for root from 198.51.100.77 port 52368 ssh2
+2026-12-22T14:26:27+00:00 BASTION-01 sshd[12467]: Failed password for invalid user admin from 198.51.100.77 port 33307 ssh2
+2026-12-22T14:26:33+00:00 BASTION-01 sshd[9001]: Failed password for invalid user ubuntu from 198.51.100.77 port 54138 ssh2
+2026-12-22T14:26:41+00:00 BASTION-01 sshd[25991]: Failed password for root from 198.51.100.77 port 58768 ssh2
+2026-12-22T14:26:50+00:00 BASTION-01 sshd[6423]: Failed password for invalid user admin from 198.51.100.77 port 51755 ssh2
+2026-12-22T14:26:59+00:00 BASTION-01 sshd[10852]: Failed password for root from 198.51.100.77 port 42116 ssh2
+2026-12-22T14:27:07+00:00 BASTION-01 sshd[1265]: Failed password for root from 198.51.100.77 port 34346 ssh2
+2026-12-22T14:27:15+00:00 BASTION-01 sshd[17077]: Failed password for root from 198.51.100.77 port 56260 ssh2
+2026-12-22T14:27:21+00:00 BASTION-01 sshd[14218]: Failed password for invalid user test from 198.51.100.77 port 37117 ssh2
+2026-12-22T14:27:27+00:00 BASTION-01 sshd[12678]: Failed password for root from 198.51.100.77 port 44255 ssh2
+2026-12-22T14:27:37+00:00 BASTION-01 sshd[7271]: Failed password for invalid user admin from 198.51.100.77 port 50975 ssh2
+2026-12-22T14:27:39+00:00 BASTION-01 sshd[4960]: Failed password for invalid user admin from 198.51.100.77 port 34248 ssh2
+2026-12-22T14:27:41+00:00 BASTION-01 sshd[2427]: Failed password for root from 198.51.100.77 port 48620 ssh2
+2026-12-22T14:27:48+00:00 BASTION-01 sshd[16478]: Failed password for invalid user admin from 198.51.100.77 port 56024 ssh2
+2026-12-22T14:27:54+00:00 BASTION-01 sshd[17947]: Failed password for invalid user admin from 198.51.100.77 port 41471 ssh2
+2026-12-22T14:27:56+00:00 BASTION-01 sshd[11246]: Failed password for root from 198.51.100.77 port 52350 ssh2
+2026-12-22T14:28:00+00:00 BASTION-01 sshd[27113]: Failed password for root from 198.51.100.77 port 44134 ssh2
+2026-12-22T14:28:07+00:00 BASTION-01 sshd[19508]: Failed password for invalid user test from 198.51.100.77 port 58849 ssh2
+2026-12-22T14:28:14+00:00 BASTION-01 sshd[8751]: Failed password for invalid user admin from 198.51.100.77 port 59869 ssh2
+2026-12-22T14:28:23+00:00 BASTION-01 sshd[1250]: Failed password for root from 198.51.100.77 port 56082 ssh2
+2026-12-22T14:28:27+00:00 BASTION-01 sshd[2459]: Failed password for root from 198.51.100.77 port 35583 ssh2
+2026-12-22T14:28:31+00:00 BASTION-01 sshd[17815]: Failed password for root from 198.51.100.77 port 38148 ssh2
+2026-12-22T14:28:40+00:00 BASTION-01 sshd[20557]: Failed password for root from 198.51.100.77 port 39344 ssh2
+2026-12-22T14:28:47+00:00 BASTION-01 sshd[19190]: Failed password for invalid user admin from 198.51.100.77 port 39291 ssh2
+2026-12-22T14:28:54+00:00 BASTION-01 sshd[7429]: Failed password for root from 198.51.100.77 port 55561 ssh2
+2026-12-22T14:29:03+00:00 BASTION-01 sshd[1442]: Failed password for invalid user test from 198.51.100.77 port 35869 ssh2
+2026-12-22T14:29:09+00:00 BASTION-01 sshd[14712]: Failed password for root from 198.51.100.77 port 50104 ssh2
+2026-12-22T14:29:18+00:00 BASTION-01 sshd[3159]: Failed password for invalid user admin from 198.51.100.77 port 60009 ssh2
+2026-12-23T09:00:01+00:00 DB-01 sshd[14415]: Accepted password for omar.f from 10.20.4.20 port 57612 ssh2
+2026-12-23T09:44:42+00:00 BASTION-01 sshd[18254]: Accepted password for omar.f from 10.20.4.20 port 60300 ssh2
+2026-12-23T10:35:15+00:00 BASTION-01 sshd[24003]: Accepted password for omar.f from 10.20.4.20 port 58002 ssh2
+2026-12-23T11:49:45+00:00 BASTION-01 sshd[17344]: Accepted password for omar.f from 10.20.4.20 port 37525 ssh2
+2026-12-23T11:50:38+00:00 BASTION-01 sshd[2932]: Accepted password for omar.f from 10.20.4.20 port 33976 ssh2
+2026-12-23T20:11:08+00:00 FILE-01 sshd[14103]: Failed password for kiran.a from 10.20.4.18 port 35426 ssh2
+2026-12-23T20:11:19+00:00 FILE-01 sshd[14988]: Failed password for kiran.a from 10.20.4.18 port 50694 ssh2
+2026-12-23T20:11:30+00:00 FILE-01 sshd[16111]: Failed password for kiran.a from 10.20.4.18 port 37011 ssh2
+2026-12-23T20:11:50+00:00 FILE-01 sshd[9913]: Accepted password for kiran.a from 10.20.4.18 port 47747 ssh2
+2026-12-24T09:09:40+00:00 DB-01 sshd[23392]: Accepted password for omar.f from 10.20.4.20 port 39741 ssh2
+2026-12-24T10:14:06+00:00 DB-01 sshd[24715]: Accepted password for omar.f from 10.20.4.20 port 55291 ssh2
+2026-12-24T10:24:17+00:00 DB-01 sshd[22383]: Accepted password for omar.f from 10.20.4.20 port 54207 ssh2
+2026-12-24T10:45:25+00:00 BASTION-01 sshd[10462]: Accepted password for omar.f from 10.20.4.20 port 50633 ssh2
+2026-12-24T11:59:43+00:00 DB-01 sshd[5363]: Accepted password for omar.f from 10.20.4.20 port 55178 ssh2

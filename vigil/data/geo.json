@@ -1,0 +1,9 @@
+[
+  {"cidr": "192.0.2.0/26", "country": "PK", "city": "Karachi", "lat": 24.86, "lon": 67.01, "org": "Office internet line"},
+  {"cidr": "192.0.2.64/26", "country": "PK", "city": "Karachi", "lat": 24.86, "lon": 67.01, "org": "Home broadband"},
+  {"cidr": "192.0.2.128/26", "country": "PK", "city": "Lahore", "lat": 31.55, "lon": 74.34, "org": "Mobile carrier"},
+  {"cidr": "198.51.100.200/32", "country": "DE", "city": "Frankfurt", "lat": 50.11, "lon": 8.68, "org": "Company VPN gateway"},
+  {"cidr": "198.51.100.0/25", "country": "NL", "city": "Amsterdam", "lat": 52.37, "lon": 4.9, "org": "Low-cost hosting provider"},
+  {"cidr": "198.51.100.128/26", "country": "SG", "city": "Singapore", "lat": 1.35, "lon": 103.82, "org": "Cloud storage provider"},
+  {"cidr": "203.0.113.0/24", "country": "NL", "city": "Amsterdam", "lat": 52.37, "lon": 4.9, "org": "Anonymous VPS provider"}
+]

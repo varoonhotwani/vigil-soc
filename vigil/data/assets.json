@@ -1,0 +1,45 @@
+{
+  "organisation": "Karwan Logistics (fictional)",
+  "hosts": [
+    {"name": "DC-01", "ip": "10.20.1.5", "role": "Domain controller", "criticality": "critical"},
+    {"name": "FILE-01", "ip": "10.20.1.10", "role": "File server with finance records", "criticality": "high"},
+    {"name": "DB-01", "ip": "10.20.1.20", "role": "Shipment database", "criticality": "high"},
+    {"name": "BACKUP-01", "ip": "10.20.1.30", "role": "Backup server", "criticality": "high"},
+    {"name": "SCAN-01", "ip": "10.20.1.40", "role": "Vulnerability scanner", "criticality": "low"},
+    {"name": "BASTION-01", "ip": "10.20.2.5", "role": "SSH jump host, open to the internet", "criticality": "high"},
+    {"name": "WEB-01", "ip": "10.20.2.10", "role": "Public website", "criticality": "medium"},
+    {"name": "WS-11", "ip": "10.20.4.11", "role": "Workstation", "criticality": "low", "owner": "ayesha.k"},
+    {"name": "WS-12", "ip": "10.20.4.12", "role": "Workstation", "criticality": "low", "owner": "bilal.r"},
+    {"name": "WS-13", "ip": "10.20.4.13", "role": "Workstation", "criticality": "low", "owner": "danish.m"},
+    {"name": "WS-14", "ip": "10.20.4.14", "role": "Workstation", "criticality": "low", "owner": "erum.s"},
+    {"name": "WS-15", "ip": "10.20.4.15", "role": "Workstation", "criticality": "low", "owner": "faisal.t"},
+    {"name": "WS-16", "ip": "10.20.4.16", "role": "Workstation", "criticality": "low", "owner": "hina.z"},
+    {"name": "WS-17", "ip": "10.20.4.17", "role": "Workstation", "criticality": "low", "owner": "imran.q"},
+    {"name": "WS-18", "ip": "10.20.4.18", "role": "Workstation", "criticality": "medium", "owner": "kiran.a"},
+    {"name": "WS-19", "ip": "10.20.4.19", "role": "Workstation", "criticality": "low", "owner": "maria.j"},
+    {"name": "WS-20", "ip": "10.20.4.20", "role": "Admin workstation", "criticality": "medium", "owner": "omar.f"},
+    {"name": "WS-21", "ip": "10.20.4.21", "role": "Workstation", "criticality": "low", "owner": "sana.w"},
+    {"name": "WS-22", "ip": "10.20.4.22", "role": "Workstation", "criticality": "low", "owner": "usman.g"}
+  ],
+  "users": [
+    {"name": "ayesha.k", "department": "Operations"},
+    {"name": "bilal.r", "department": "Operations"},
+    {"name": "danish.m", "department": "Sales"},
+    {"name": "erum.s", "department": "HR"},
+    {"name": "faisal.t", "department": "Operations"},
+    {"name": "hina.z", "department": "Customer support"},
+    {"name": "imran.q", "department": "Sales"},
+    {"name": "kiran.a", "department": "Finance", "note": "Can read payroll and supplier bank files"},
+    {"name": "maria.j", "department": "Marketing"},
+    {"name": "omar.f", "department": "IT", "privileged": true, "note": "Domain administrator"},
+    {"name": "sana.w", "department": "Operations"},
+    {"name": "usman.g", "department": "Warehouse"},
+    {"name": "breakglass", "department": "IT", "privileged": true, "note": "Emergency administrator account"}
+  ],
+  "known_good": [
+    {"value": "198.51.100.200", "label": "Company VPN gateway in Frankfurt", "covers": "login"},
+    {"value": "198.51.100.150", "label": "Offsite backup storage", "only_from": "10.20.1.30", "covers": "transfer"},
+    {"value": "10.20.1.40", "label": "Approved vulnerability scanner, runs weekly", "covers": "scan"}
+  ],
+  "protected": ["DC-01", "breakglass", "192.0.2.10", "198.51.100.200"]
+}

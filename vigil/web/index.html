@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="server">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil SOC analyst</title>
+<meta name="claude:search" content="A security operations dashboard run by AI agents. It shows incidents found in sample login, network and web logs on a four-day timeline, the evidence behind each verdict, and containment actions that wait for a person to approve or reject them. Pink newspaper-style page with claret and teal. Also known as an AI SOC analyst, SIEM triage demo or incident response console.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f7ebe5);--soft:light-dark(#5f4c47,#bfa9a1);--line:light-dark(#e2b8ad,#4a3932);--card:light-dark(#fff3ef,#291f1b);--night:light-dark(#f8d0c6,#130e0c);
+--bad:light-dark(#990f3d,#ff86a3);--ok:light-dark(#0a636c,#63c9d1);--unsure:light-dark(#7d4d00,#f2b750);--onbad:light-dark(#fff,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:clamp(30px,5.2vw,50px);letter-spacing:-.02em}h2{font-size:22px;margin-block:40px 12px}h3{font-size:17px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}small,.small{font-size:14px;color:var(--soft)}a{color:inherit}
+button,.btn{font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;border-radius:0}
+button.main{background:var(--ink);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+input,textarea{font:16px/1.4 "Libre Franklin",system-ui,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}label{display:block;font-weight:600;margin:14px 0 6px}
+pre{overflow-x:auto;margin:0;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}code{font:14px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.malicious{color:var(--bad)}.benign{color:var(--ok)}.suspicious{color:var(--unsure)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:2px solid var(--ink)}
+header>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;text-decoration:none;padding-block:12px}
+nav{display:flex;gap:22px;overflow-x:auto;margin-inline-start:auto}
+nav a{flex:none;text-decoration:none;padding:13px 0;font-weight:600;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--bad)}
+@media(max-width:640px){nav{margin-inline-start:0;width:100%;gap:20px}.logo{padding-block:10px 0}}
+main{padding-block:28px 72px;min-height:70vh}
+#job{padding:10px 0;border-bottom:1px solid var(--line)}#job i{display:block;height:4px;background:var(--bad);width:0;transition:width .4s}
+</style>
+<header class="band"><div><a class="logo" href="#">Vigil</a>
+<nav aria-label="Sections"><a href="#" data-v="">Incidents</a><a href="#approvals" data-v="approvals">Approvals<span id="n"></span></a><a href="#audit" data-v="audit">Audit log</a><a href="#logs" data-v="logs">Logs</a></nav></div></header>
+<div class="band"><div id="job" hidden role="status"><span class="small"></span><i></i></div></div>
+<main class="band"><div id="app"><p>Opening the case files…</p></div></main>
+
+<style>
+.lead{display:grid;gap:14px;max-width:860px;margin:0 auto 30px 0}.lead p{font-size:18px;margin:0}
+.axis,.lane{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);column-gap:26px}
+.axis{align-items:end}.axis svg{display:block;width:100%;height:64px}
+.days{display:flex;font-size:14px;color:var(--soft)}.days span{flex:1;border-inline-start:1px solid var(--line);padding-inline-start:6px;white-space:nowrap;overflow:hidden}
+.lane{text-decoration:none;border-top:1px solid var(--line);align-items:stretch}
+.lane:hover h3{text-decoration:underline}.lane>div:first-child{padding-block:14px}
+.track{position:relative;min-height:36px;background-size:100% 100%;overflow:hidden}
+.night{position:absolute;inset-block:0;background:var(--night)}
+.track b{position:absolute;top:50%;height:18px;margin-top:-9px;min-width:7px;background:currentColor}
+.key{margin-top:14px}
+@media(max-width:760px){.axis,.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{padding-block:14px 6px}.track{margin-bottom:12px;min-height:30px}}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:0 48px;align-items:start}
+@media(max-width:920px){.case{grid-template-columns:minmax(0,1fr)}}
+.back{display:inline-block;padding:8px 0 14px;font-weight:600}
+.verdict{font-size:20px;font-weight:800;margin:14px 0}
+.sum{font-size:18px}
+.note{border:1.5px solid var(--unsure);padding:12px 14px;margin-bottom:14px}
+ol.story{list-style:none;margin:0;padding:0}
+ol.story li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.story time{font-weight:800;font-variant-numeric:tabular-nums}
+.ev{min-height:44px;padding:8px 0;border:0;font-size:14px;text-decoration:underline;color:var(--ok);background:none}
+.raw{background:var(--card);padding:12px 14px;margin-top:4px}.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
+.act{background:var(--card);padding:18px;margin-bottom:14px}.act h3{margin-bottom:8px}.act p{margin-bottom:8px;font-size:15px}.act code{display:block;margin:10px 0 14px;color:var(--soft)}
+.act .done{font-weight:800}
+.steps{list-style:none;padding:0;margin:0}.steps li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}.steps b{font-weight:600}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}.agent{margin:22px 0 10px}
+.plain{padding-inline-start:20px;margin:0}.plain li{margin-bottom:8px;max-width:68ch}
+.live{background:var(--card);padding:18px;margin-top:22px}
+dialog{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:22px;width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1a181799}
+dialog h2{margin:0 0 12px}dialog .row{margin-top:20px}.err{color:var(--bad);font-weight:600;margin-top:12px}
+.log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 18px;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr)}}
+.file{border-top:1px solid var(--line);padding:14px 0}
+</style>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+{
+const DEMO = document.documentElement.dataset.mode === 'demo';
+const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+// Every value goes in as text, never as markup: log lines are written by attackers.
+const h = (tag, props, ...kids) => {
+  const [name, ...cls] = tag.split('.'), el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'style') el.style.cssText = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(9).filter(k => k != null && k !== false && k !== ''));
+  return el;
+};
+const D = ts => new Date(ts * 1000), two = n => String(n).padStart(2, '0');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const hm = ts => `${two(D(ts).getUTCHours())}:${two(D(ts).getUTCMinutes())}`;
+const day = ts => `${D(ts).getUTCDate()} ${MON[D(ts).getUTCMonth()]}`;
+const num = n => n.toLocaleString('en-US'), count = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const VERDICT = {malicious: 'Attack', suspicious: 'Needs a check', benign: 'Harmless'};
+const TOOL = {search_events: 'Searched the logs', entity_profile: 'Checked what is normal', lookup_intel: 'Checked threat intelligence', asset_context: 'Checked the inventory', incident_timeline: 'Read the alerts in order'};
+let O = null, view = 0;
+
+// -- two sources with one interface: the server, or a snapshot of a real run ---------------
+const server = {
+  token: '',
+  async call(path, opt = {}) {
+    const r = await fetch(path, {...opt, headers: {authorization: 'Bearer ' + this.token, ...(opt.json ? {'content-type': 'application/json'} : {})}, body: opt.json ? JSON.stringify(opt.json) : opt.body});
+    if (r.ok) return (r.headers.get('content-type') || '').includes('json') ? r.json() : r.text();
+    const e = new Error((await r.json().catch(() => ({}))).detail || 'The server did not answer properly.');
+    e.status = r.status;
+    throw typeof e.message === 'string' ? e : new Error('That input was not accepted.');
+  },
+  overview() { return this.call('api/overview'); },
+  incident(id) { return this.call('api/incidents/' + id); },
+  evidence(ids) { return this.call('api/evidence?ids=' + encodeURIComponent(ids.join(','))); },
+  audit() { return this.call('api/audit'); },
+  report(id) { return this.call(`api/incidents/${id}/report.md`); },
+  decide(a, what, text) { return this.call(`api/actions/${a.id}/${what}`, {method: 'POST', json: what === 'approve' ? {payload_hash: a.payload_hash, note: text} : what === 'reject' ? {reason: text} : {}}); }
+};
+const demo = {
+  async open(saved) {
+    const [d, ev] = await Promise.all(['data.json', 'events.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error('Could not load ' + f); return r.json(); })));
+    this.d = d; this.events = ev; this.byId = new Map(ev.map(e => [e.id, e]));
+    if (saved?.actions) { d.overview.actions = saved.actions; d.audit = saved.audit; }
+  },
+  async overview() { return this.d.overview; },
+  async incident(id) { const i = this.d.incidents[id]; if (!i) throw new Error('There is no such incident.'); return {...i, actions: this.d.overview.actions.filter(a => a.incident_id === id)}; },
+  async evidence(ids) { return ids.map(i => this.byId.get(i)).filter(Boolean); },
+  async digest(e) {
+    const s = `["${e.prev}", ${e.ts}, ${JSON.stringify(e.actor)}, ${JSON.stringify(e.event)}, ${JSON.stringify(e.detail_text)}]`;
+    return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => two(b.toString(16))).join('');
+  },
+  async audit() {
+    let prev = '0'.repeat(64);
+    for (const e of this.d.audit) {
+      if (e.prev !== prev || await this.digest(e) !== e.hash) return {entries: this.d.audit, check: {intact: false, broken_at: e.seq}};
+      prev = e.hash;
+    }
+    return {entries: this.d.audit, check: {intact: true}};
+  },
+  async write(actor, event, detail) {
+    const last = this.d.audit.at(-1), e = {seq: last.seq + 1, ts: Date.now() / 1000 + .0001, actor, event, detail, detail_text: JSON.stringify(detail), prev: last.hash};
+    e.hash = await this.digest(e);
+    this.d.audit.push(e);
+  },
+  async decide(a, what, text) {
+    const me = 'You (demo)', now = {approve: 'executed', reject: 'rejected', undo: 'undone'}[what];
+    await this.write(me, {approve: 'action approved', reject: 'action rejected', undo: 'undo requested'}[what], {action: a.id, note: text || ''});
+    Object.assign(a, {status: now, decided_by: me, decision_note: text || a.decision_note});
+    if (what !== 'reject') { a.result = 'Simulated. No real system was changed.'; await this.write('system', what === 'undo' ? 'action undone' : 'action executed', {action: a.id, result: a.result}); }
+    return a;
+  },
+  async report(id) {
+    const acts = (await this.incident(id)).actions, lines = acts.length ? acts.map(a => `- **${a.label}: ${a.payload.target}** (${a.status}${a.decided_by ? ', ' + a.decided_by : ''}). ${a.reason}${a.decision_note ? ' Note: ' + a.decision_note : ''}${a.result ? ' ' + a.result : ''}`).join('\n') : 'None proposed.';
+    const [a, rest] = this.d.reports[id].split('## Containment\n'), tail = rest.slice(rest.indexOf('\n## Next steps'));
+    return `${a}## Containment\n\n${lines}\n${tail}`;
+  }
+};
+const api = DEMO ? demo : server;
+
+// -- the timeline --------------------------------------------------------------------------
+const offset = (ts, tz) => { // minutes ahead of UTC, so night is night where the company is
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: tz, hour: 'numeric', minute: 'numeric', day: 'numeric', hourCycle: 'h23'}).formatToParts(D(ts)).map(x => [x.type, +x.value]));
+  const m = (p.hour * 60 + p.minute) - (D(ts).getUTCHours() * 60 + D(ts).getUTCMinutes());
+  return m > 840 ? m - 1440 : m < -720 ? m + 1440 : m;
+};
+const nights = (t0, t1) => {
+  const off = offset(t0, O.org_tz) * 60, out = [];
+  for (let d = Math.floor((t0 + off) / 86400) - 1; d * 86400 - off < t1; d++) {
+    const a = Math.max(t0, d * 86400 + 18 * 3600 - off), b = Math.min(t1, d * 86400 + 33 * 3600 - off);
+    if (b > a) out.push(h('div.night', {style: `left:${(a - t0) / (t1 - t0) * 100}%;width:${(b - a) / (t1 - t0) * 100}%`}));
+  }
+  return out;
+};
+const volume = () => {
+  const total = Array.from({length: O.hours}, (_, i) => Object.values(O.volume).reduce((s, v) => s + v[i], 0)), top = Math.max(1, ...total);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+  svg.setAttribute('viewBox', `0 0 ${O.hours} 100`); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `Log lines per hour, up to ${num(top)}`);
+  p.setAttribute('d', 'M0 100' + total.map((v, i) => `V${100 - v / top * 96}H${i + 1}`).join('') + 'V100Z'); p.style.fill = 'var(--soft)';
+  svg.append(p);
+  return svg;
+};
+const pending = () => O.actions.filter(a => a.status === 'proposed');
+const tag = v => h('span.' + (v || 'x'), {style: 'font-weight:800'}, VERDICT[v] || 'Waiting');
+
+const incidents = () => {
+  if (!O.incidents.length) return h('div', {}, h('h1', {}, O.files.length ? 'No threats found' : 'Add a log file to start'),
+    h('p', {style: 'margin-top:14px'}, O.files.length ? `Vigil read ${count(O.events, 'log line')} and nothing matched an attack.` : 'Vigil reads SSH logs, sign-in records, network flows and web access logs.'), h('a', {href: '#logs'}, 'Go to logs'));
+  const open = pending(), lead = O.incidents.find(i => i.verdict === 'malicious' && open.some(a => a.incident_id === i.id)) || O.incidents.find(i => open.some(a => a.incident_id === i.id));
+  const t0 = O.start, t1 = O.start + O.hours * 3600, mine = lead ? open.filter(a => a.incident_id === lead.id).length : 0;
+  const by = v => O.incidents.filter(i => i.verdict === v).length;
+  const days = Array.from({length: Math.ceil(O.hours / 24)}, (_, i) => t0 + i * 86400);
+  return h('div', {}, h('div.lead', {}, h('h1', {}, lead ? lead.title : 'Every containment decision is made'),
+    h('p', {}, `Vigil read ${count(O.events, 'log line')} and found ${count(O.incidents.length, 'incident')}: ${by('malicious')} attacks, ${by('suspicious')} to check by hand, ${by('benign')} harmless.`),
+    lead && h('div', {}, h('button.main', {onclick: () => { location.hash = lead.id.toLowerCase(); }}, `Review the evidence and ${count(mine, 'action')}`))),
+  h('div.axis', {}, h('small', {style: 'padding-bottom:4px'}, 'Log lines per hour, and when each alert fired (UTC)'), h('div', {}, volume(), h('div.days', {}, days.map(d => h('span', {}, `${DAY[D(d).getUTCDay()]} ${D(d).getUTCDate()}`))))),
+  O.incidents.map(i => h('a.lane', {href: '#' + i.id.toLowerCase()}, h('div', {}, h('h3', {}, i.title), h('small', {}, tag(i.verdict), ` ${i.confidence ?? 0}% sure. ${cap(i.severity)} severity.`)),
+    h('div.track.' + (i.verdict || 'x'), {role: 'img', 'aria-label': `${count(i.alerts.length, 'alert')} from ${day(i.first_ts)} ${hm(i.first_ts)}`}, nights(t0, t1),
+      i.alerts.map(a => a.spans.map(([x, y]) => h('b', {title: `${a.name}, ${day(x)} ${hm(x)}`, style: `left:min(${(x - t0) / (t1 - t0) * 100}%,calc(100% - 7px));width:${(y - x) / (t1 - t0) * 100}%`})))))),
+  h('p.small.key', {}, `Darker bands are nights, 18:00 to 09:00 in ${O.org_tz.split('/').pop().replace('_', ' ')}.` + (DEMO ? ' The company, people and addresses are invented; the results are from a real run of the code.' : '')));
+};
+
+// -- one incident --------------------------------------------------------------------------
+const evidence = f => {
+  const box = h('div', {}), n = f.total || f.evidence.length;
+  const b = h('button.ev', {'aria-expanded': 'false', onclick: async () => {
+    if (box.childNodes.length) { box.replaceChildren(); b.setAttribute('aria-expanded', 'false'); return; }
+    b.setAttribute('aria-expanded', 'true');
+    try {
+      const rows = await api.evidence(f.evidence);
+      box.replaceChildren(h('div.raw', {}, rows.map(e => h('pre', {}, h('b', {}, e.id + '  '), e.raw)), n > rows.length && h('small', {}, `Showing the first ${rows.length} of ${num(n)}.`)));
+    } catch (e) { box.replaceChildren(h('p.err', {}, e.message)); }
+  }}, n === 1 ? 'Show the log line' : `Show the log lines (${num(n)})`);
+  return h('div', {}, b, box);
+};
+const story = list => h('ol.story', {}, list.map(f => { const li = h('li', {}, h('time', {}, ''), h('div', {}, f.text, evidence(f)));
+  api.evidence(f.evidence.slice(0, 1)).then(r => { if (r[0]) li.firstChild.append(hm(r[0].ts)); }).catch(() => {}); return li; }));
+
+const STATUS = {proposed: 'Waiting for a decision', executed: 'Done', rejected: 'Rejected', undone: 'Undone', failed: 'Failed', running: 'Running'};
+const canDecide = () => DEMO || O.me.role === 'approver';
+const action = (a, link) => h('div.act', {}, h('h3', {}, `${a.label}: ${a.payload.target}`),
+  link && h('p', {}, h('a', {href: '#' + a.incident_id.toLowerCase()}, O.incidents.find(i => i.id === a.incident_id)?.title || a.incident_id)),
+  h('p', {}, h('b', {}, 'Why: '), a.reason), h('p', {}, h('b', {}, 'Effect: '), a.does, ' ', a.impact),
+  a.status === 'proposed' ? [h('code', {}, a.preview), canDecide() ? h('div.row', {}, h('button.main', {onclick: () => decide(a, 'approve')}, 'Approve'), h('button', {onclick: () => decide(a, 'reject')}, 'Reject')) : h('small', {}, 'Your account can view this but not decide.')]
+    : [h('p', {}, h('span.done.' + (a.status === 'executed' ? 'benign' : a.status === 'failed' ? 'malicious' : 'suspicious'), {}, STATUS[a.status]), a.decided_by ? ` by ${a.decided_by}. ` : '. ', a.decision_note ? `“${a.decision_note}” ` : '', a.result || ''),
+      a.status === 'executed' && a.reversible && canDecide() && h('button', {onclick: () => decide(a, 'undo')}, 'Undo')]);
+
+const decide = (a, what) => {
+  const strict = what === 'approve' && a.impact_level === 'high', err = h('p.err', {role: 'alert', hidden: true});
+  const note = h('textarea', {id: 'note', rows: 2, maxlength: 600}), type = h('input', {id: 'confirm', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false'});
+  const fail = t => { err.textContent = t; err.hidden = false; };
+  const go = h('button.main', {onclick: async () => {
+    if (strict && type.value.trim().toLowerCase() !== a.payload.target.toLowerCase()) return fail(`Type ${a.payload.target} to confirm.`);
+    if (what === 'reject' && !note.value.trim()) return fail('Give a reason, so the next analyst knows why.');
+    go.disabled = true;
+    try { await api.decide(a, what, note.value.trim()); dlg.close(); await load(); } catch (e) { fail(e.message); go.disabled = false; }
+  }}, {approve: 'Approve and run', reject: 'Reject', undo: 'Undo now'}[what]);
+  dlg.replaceChildren(h('div', {}, h('h2', {id: 'dt'}, {approve: `${a.label}: ${a.payload.target}?`, reject: 'Why reject this?', undo: 'Undo this action?'}[what]),
+    what === 'reject' ? '' : h('p', {}, what === 'undo' ? a.undo : a.does), what === 'approve' ? h('p', {}, h('b', {}, 'To reverse it: '), a.undo) : '',
+    what === 'approve' ? h('p.small', {}, O.connector === 'simulate' ? 'Simulation is on, so no real system will change.' : 'This runs on your real systems.') : '',
+    strict ? [h('label', {for: 'confirm'}, `This has a high impact. Type ${a.payload.target} to confirm`), type] : '',
+    what === 'undo' ? '' : [h('label', {for: 'note'}, what === 'reject' ? 'Reason' : 'Note for the record (optional)'), note], err,
+    h('div.row', {}, go, h('button', {onclick: () => dlg.close()}, 'Cancel'))));
+  dlg.showModal();
+};
+
+const said = args => Object.values(args || {}).filter(v => typeof v === 'string').join(', ');
+const steps = list => { const out = []; let who = '', ul;
+  for (const s of list) {
+    if (s.agent !== who) { who = s.agent; out.push(h('div', {}, h('h3.agent', {}, `${who} agent`), ul = h('ul.steps'))); }
+    const a = said(s.args);
+    ul.append(h('li', {}, h('b.' + (s.kind === 'warning' ? 'suspicious' : 'x'), {}, s.kind === 'tool' ? (TOOL[s.title] || s.title) + (a ? ` for ${a}` : '') : s.title), s.why ? h('div.small', {}, s.why) : '', h('div', {}, s.detail)));
+  }
+  return out; };
+
+const copy = async (b, id) => { const was = b.textContent; try { await navigator.clipboard.writeText(await api.report(id)); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } setTimeout(() => { b.textContent = was; }, 1800); };
+const saveAs = (name, text, type) => { const a = h('a', {href: URL.createObjectURL(new Blob([text], {type})), download: name}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+
+const incident = async id => {
+  const i = await api.incident(id), v = i.investigation, r = i.report, live = h('div');
+  if (DEMO) offerLive(i, live);
+  const open = i.actions.filter(a => a.status === 'proposed').length;
+  const acts = h('section', {id: 'actions'}, h('h2', {}, 'Containment'), i.actions.length ? i.actions.map(a => action(a)) : h('p', {}, v.verdict === 'benign' ? 'Nothing to contain.' : 'None proposed.'),
+    (i.refused_actions || []).map(a => h('p.small', {}, `Refused by policy: ${a.type} on ${a.target}. ${a.why}`)));
+  return h('div', {}, h('a.back', {href: '#'}, 'All incidents'), h('h1', {}, i.title),
+    h('p.verdict.' + v.verdict, {}, `${VERDICT[v.verdict]}, ${v.confidence}% sure`), h('div.case', {}, h('div', {},
+      v.review_reason && h('p.note', {}, h('b', {}, 'A person must review this. '), v.review_reason),
+      h('p.sum', {}, r.executive_summary), h('p', {}, h('b', {}, 'Business impact: '), r.business_impact),
+      h('div.row', {}, open ? h('button.main', {onclick: () => acts.scrollIntoView({behavior: 'smooth'})}, `Decide on ${count(open, 'action')}`) : '', h('button', {onclick: e => copy(e.currentTarget, id)}, 'Copy report'),
+        !DEMO && h('button', {onclick: async () => saveAs(`${id}.html`, await api.call(`api/incidents/${id}/report.html`), 'text/html')}, 'Download report')),
+      h('h2', {}, 'What happened'), h('small', {}, `Times are UTC, starting ${day(i.first_ts)}.`), story(r.story),
+      v.gaps.length || v.unsupported?.length ? [h('h2', {}, 'What the logs cannot show'), h('ul.plain', {}, v.gaps.map(g => h('li', {}, g)), (v.unsupported || []).map(g => h('li', {}, `Claimed without evidence: ${g}`)))] : '',
+      h('h2', {}, 'Next steps'), h('ol.plain', {}, r.next_steps.map(s => h('li', {}, s)))),
+    h('div', {}, acts, h('h2', {}, 'Outside addresses'), v.intel.length ? v.intel.map(x => h('p', {}, h('b', {}, x.indicator), ` ${x.network || 'Unknown network'}${x.city ? ', ' + x.city : ''}. `,
+        h('span.' + ({malicious: 'malicious', suspicious: 'suspicious'}[x.verdict] || 'benign'), {}, x.approved_service ? `Approved: ${x.approved_service.label}` : cap(x.verdict)), x.score ? ` (${x.score} of 100).` : '.')) : h('p', {}, 'None involved.'))),
+    h('h2', {}, 'How the agents worked'), h('small', {}, v.mode === 'playbook' ? 'This run used the built-in playbook, with no AI model.' : `This run used ${v.mode}.`), live, h('div.agents', {}, steps(i.trace)));
+};
+
+// -- live investigation: Claude calls the same read-only tools, over the events in this page ---------
+const RULES_NOT_DISMISSIBLE = ['success_after_failures', 'instructions_in_logs', 'mfa_fatigue'];
+const parseTime = s => Date.parse(s.replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? '' : 'Z')) / 1000;
+const offerLive = async (i, slot) => {
+  const sample = await window.claude?.use?.('sample').catch(() => null);
+  if (!sample) return;
+  const d = demo.d, out = h('div'), btn = h('button', {onclick: run}, 'Investigate again with Claude');
+  slot.replaceChildren(h('div.live', {}, h('p', {}, 'Claude can work this case live, with the same read-only tools. It uses your Claude plan.'), btn, out));
+  async function run() {
+    btn.disabled = true; btn.textContent = 'Claude is investigating…';
+    const seen = new Set(i.alerts.flatMap(a => a.evidence)), log = h('ul.steps'), names = v => { const x = d.context[v]; return [v, x?.host?.ip, x?.host?.name].filter(Boolean).map(s => s.toLowerCase()); };
+    const about = v => { const n = names(v); return demo.events.filter(e => [e.user, e.src_ip, e.dst_ip, e.host].some(x => x && n.includes(x.toLowerCase()))); };
+    const impl = {
+      search_events(q) {
+        const a = q.after ? parseTime(q.after) : -Infinity, b = q.before ? parseTime(q.before) : Infinity;
+        const hit = (q.entity ? about(q.entity) : demo.events).filter(e => (!q.kind || e.kind === q.kind) && (!q.outcome || e.outcome === q.outcome) && e.ts >= a && e.ts <= b && (!q.contains || e.raw.toLowerCase().includes(q.contains.toLowerCase())));
+        const page = hit.slice(0, Math.max(1, Math.min(q.limit || 20, 40))); page.forEach(e => seen.add(e.id));
+        return [{total: hit.length, shown: page.length, events: page.map(e => ({id: e.id, time: `${D(e.ts).toISOString().slice(0, 19).replace('T', ' ')}`, line: e.raw}))}, `${num(hit.length)} matching events`];
+      },
+      entity_profile: q => { const p = d.profiles[q.entity] || {entity: q.entity, note: 'No profile in this demo. Use search_events.'}; return [p, p.events ? `${num(p.events)} events` : p.note]; },
+      lookup_intel: q => { const p = d.intel[q.ip] || {indicator: q.ip, verdict: 'no known threat', score: 0, sources: []}; return [p, `${q.ip}: ${p.verdict}`]; },
+      asset_context: q => { const p = d.context[q.value] || {value: q.value, note: 'Not in the asset inventory.'}; return [p, p.host?.role || p.user?.department || p.approved_services?.[0]?.label || p.note || 'Found']; },
+      incident_timeline: () => [d.timelines[i.id], count(i.alerts.length, 'alert')]
+    };
+    out.replaceChildren(log);
+    try {
+      const res = await sample(`${d.prompts.rules}\n\n${d.prompts.investigate}\n\nThe log search covers an extract of the full logs: everything about this case plus background activity.\n\nIncident ${i.id}: ${i.title}\nSeverity set by rules: ${i.severity_by_rules}\nHypothesis: ${i.hypothesis}\nEntities: ${JSON.stringify(i.entities)}\n\nWhen you are done, reply with only one JSON object matching this schema:\n${JSON.stringify(d.prompts.schema)}`,
+        {modelTier: 'default', tools: d.prompts.tools.map(t => ({name: t.name, description: t.description, inputSchema: t.input_schema, async execute(q) {
+          const [value, text] = impl[t.name](q || {}), a = said(q);
+          log.append(h('li', {}, h('b', {}, TOOL[t.name] + (a ? ` for ${a}` : '')), h('div', {}, text)));
+          return JSON.stringify(value);
+        }}))});
+      const s = res.text, j = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
+      const good = [], bad = [];
+      for (const f of j.findings || []) { const ids = (f.evidence || []).filter(e => seen.has(e) && demo.byId.has(e)); ids.length ? good.push({text: String(f.text), evidence: ids}) : bad.push(String(f.text)); }
+      let verdict = VERDICT[j.verdict] ? j.verdict : 'suspicious', why = '', sure = Math.max(0, Math.min(100, Math.round(+j.confidence) || 0));
+      if (verdict === 'benign' && i.alerts.some(a => RULES_NOT_DISMISSIBLE.includes(a.rule))) { verdict = 'suspicious'; sure = Math.min(sure, 50); why = 'Claude called this harmless, but only a person may dismiss evidence like this.'; }
+      out.append(h('div', {}, h('p.verdict.' + verdict, {}, `${VERDICT[verdict]}, ${sure}% sure`), why && h('p.note', {}, why), h('p', {}, String(j.summary || '')), story(good),
+        bad.length ? [h('h3', {}, 'Set aside, no valid evidence'), h('ul.plain', {}, bad.map(b => h('li', {}, b)))] : '',
+        j.actions?.length ? [h('h3', {style: 'margin:14px 0 8px'}, 'It recommends'), h('ul.plain', {}, j.actions.map(a => h('li', {}, `${d.prompts.labels[a.type] || a.type}: ${a.target}. ${a.reason}`)))] : ''));
+      btn.textContent = 'Investigate again with Claude';
+    } catch (e) {
+      out.append(h('p.err', {role: 'alert'}, e?.code === 'rate_limited' ? 'Claude is busy for you right now. Try again in a few minutes.' : e?.code ? 'Claude could not run here. The playbook result above still stands.' : 'Claude did not return a usable answer. Try once more.'));
+      btn.textContent = 'Try again';
+    }
+    btn.disabled = false;
+  }
+};
+
+// -- the other pages -----------------------------------------------------------------------
+const approvals = () => { const open = pending(), done = O.actions.filter(a => a.status !== 'proposed');
+  return h('div', {}, h('h1', {}, open.length ? `${count(open.length, 'action')} ${open.length === 1 ? 'waits' : 'wait'} for you` : 'Nothing is waiting for you'),
+    h('p', {style: 'margin:14px 0 24px'}, 'The agents can only suggest. Each action runs once, only after a person approves that exact action.'),
+    open.length ? h('div', {style: 'display:grid;gap:0 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))'}, open.map(a => action(a, true))) : '', done.length ? [h('h2', {}, 'Decided'), done.map(a => action(a, true))] : ''); };
+const LABEL = {action: '', what: '', target: '', incident: '', note: 'note', reason: 'reason', why: 'why', result: '', file: '', events: 'log lines', incidents: 'incidents', skipped: 'skipped', model: 'model'};
+const audit = async () => { const {entries, check} = await api.audit();
+  return h('div', {}, h('h1', {}, check.intact ? 'The record is intact' : `The record was changed at entry ${check.broken_at}`),
+    h('p', {style: 'margin:14px 0 24px'}, 'Each entry is sealed with the fingerprint of the one before it. Editing or deleting an earlier entry breaks the chain, and this page says so.'),
+    h('ol.log', {}, [...entries].reverse().map(e => h('li', {}, h('small', {}, `${day(e.ts)}, ${hm(e.ts)} UTC`), h('div', {}, h('b', {}, `${cap(e.event)}`), ` by ${e.actor}`,
+      h('div.small', {style: 'overflow-wrap:anywhere'}, Object.entries(e.detail).filter(([k, v]) => k in LABEL && v !== '').map(([k, v]) => LABEL[k] ? `${LABEL[k]}: ${v}` : v).join(', ')), h('code.small', {}, e.hash.slice(0, 16))))))); };
+const logs = () => { const msg = h('p.err', {role: 'alert', hidden: true}), say = t => { msg.textContent = t; msg.hidden = false; };
+  const input = h('input', {type: 'file', id: 'files', multiple: true, onchange: async () => { msg.hidden = true;
+    for (const f of input.files) { const b = new FormData(); b.append('file', f); try { await server.call('api/upload', {method: 'POST', body: b}); } catch (e) { say(`${f.name}: ${e.message}`); } }
+    const keep = msg.hidden ? '' : msg.textContent; await load(); if (keep) { const m = $('#app .err'); if (m) { m.textContent = keep; m.hidden = false; } } }});
+  const post = path => async () => { try { await server.call(path, {method: 'POST'}); watch(); } catch (e) { say(e.message); } };
+  return h('div', {}, h('h1', {}, `${count(O.events, 'log line')} from ${count(O.files.length, 'file')}`),
+    h('p', {style: 'margin:14px 0 24px'}, `Threat intelligence: ${O.intel.join(', ')}. AI model: ${O.model || 'none, using the playbook'}. Containment: ${O.connector === 'simulate' ? 'simulation only' : O.connector}.`),
+    O.files.map(f => h('div.file', {}, h('h3', {}, f.name), h('small', {}, `${{ssh: 'SSH logins', login: 'Sign-ins', flow: 'Network traffic', web: 'Website requests'}[f.kind]}: ${num(f.parsed)} read, ${num(f.skipped)} skipped. SHA-256 ${f.sha256.slice(0, 16)}…`))),
+    DEMO ? h('p', {style: 'margin-top:24px'}, 'This page shows one finished run. To analyse your own logs, run the project on your computer.')
+      : canDecide() ? h('div', {style: 'margin-top:24px;max-width:560px'}, h('label', {for: 'files'}, 'Add log files'), input, msg, h('div.row', {style: 'margin-top:18px'}, O.files.length ? h('button.main', {onclick: post('api/analyse')}, 'Analyse') : '', h('button', {onclick: post('api/samples')}, 'Load the sample logs'))) : ''); };
+
+// -- routing -------------------------------------------------------------------------------
+const show = async () => {
+  const at = ++view, name = location.hash.slice(1);
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === (name.startsWith('inc-') ? '' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#n').textContent = pending().length ? ` (${pending().length})` : '';
+  let el;
+  try { el = name.startsWith('inc-') ? await incident(name.toUpperCase()) : await ({approvals, audit, logs}[name] || incidents)(); }
+  catch (e) { if (e.status === 401) return signIn(); el = h('p.err', {}, e.message); }
+  if (at === view) app.replaceChildren(el);
+};
+const load = async () => { O = await api.overview(); await show(); };
+const watch = async () => { const bar = $('#job'); bar.hidden = false;
+  for (;;) { const j = await server.call('api/status'); bar.firstChild.textContent = j.message; bar.lastChild.style.width = j.progress * 100 + '%';
+    if (j.state !== 'running') { O = await api.overview(); if (j.state === 'idle') { bar.hidden = true; location.hash = ''; } await show(); return; } // load first, so old results never show
+    await new Promise(r => setTimeout(r, 700)); } };
+const signIn = wrong => {
+  const t = h('input', {id: 'token', type: 'password', autocomplete: 'off'}), go = async e => { e.preventDefault(); server.token = t.value.trim(); await enter(true); };
+  app.replaceChildren(h('form', {onsubmit: go, style: 'max-width:420px'}, h('h1', {}, 'Enter your access token'), h('p', {style: 'margin-top:14px'}, 'It was printed in the terminal when Vigil started.'), h('label', {for: 'token'}, 'Access token'), t, wrong && h('p.err', {role: 'alert'}, 'That token was not accepted.'), h('div.row', {style: 'margin-top:16px'}, h('button.main', {}, 'Open'))));
+  t.focus();
+};
+const enter = async tried => { try { await load(); try { sessionStorage.setItem('vigil', server.token); } catch {} if (O.job.state === 'running') watch(); } catch (e) { e.status === 401 ? signIn(tried) : app.replaceChildren(h('p.err', {}, e.message)); } };
+addEventListener('hashchange', async () => { if (!O) return; await show(); scrollTo(0, 0); });
+const start = async saved => {
+  if (!DEMO) { try { server.token = sessionStorage.getItem('vigil') || ''; } catch {} return enter(false); }
+  try { await demo.open(saved); await load(); } catch (e) { app.replaceChildren(h('p.err', {}, `${e.message}. Reload the page to try again.`)); }
+};
+window.claude?.hot?.snapshot(() => demo.d ? {actions: demo.d.overview.actions, audit: demo.d.audit} : {});
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "_note": "Sample feed for the demo. Every address is from the ranges reserved for documentation (RFC 5737), so no real network is accused. Replace it with your own indicators.",
+  "indicators": [
+    {"value": "203.0.113.45", "score": 94, "tags": ["password-spray", "anonymous-vps"], "source": "sample feed", "last_seen": "2026-12-22"},
+    {"value": "198.51.100.23", "score": 88, "tags": ["c2-server"], "source": "sample feed", "last_seen": "2026-12-20"},
+    {"value": "198.51.100.77", "score": 81, "tags": ["ssh-bruteforce"], "source": "sample feed", "last_seen": "2026-12-21"},
+    {"value": "203.0.113.201", "score": 67, "tags": ["web-scanner"], "source": "sample feed", "last_seen": "2026-12-19"}
+  ]
+}
